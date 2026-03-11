@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Medications</h2>
+
+<form id="addMedicationForm">
+    <input type="text" name="patient_id" placeholder="Patient ID" required>
+    <input type="text" name="name" placeholder="Medication Name" required>
+    <input type="text" name="dosage" placeholder="Dosage" required>
+    <input type="date" name="start_date" required>
+    <input type="date" name="end_date" required>
+    <button type="submit">Add Medication</button>
+</form>
+
+<h3>Medication List</h3>
+<ul>
+{% for med in medications %}
+    <li>Patient: {{ med.patient_id }}, Name: {{ med.name }}, Dosage: {{ med.dosage }}, Start: {{ med.start_date }}, End: {{ med.end_date }}</li>
+{% endfor %}
+</ul>
+
+<script>
+const form = document.getElementById('addMedicationForm');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+        patient_id: form.patient_id.value,
+        name: form.name.value,
+        dosage: form.dosage.value,
+        start_date: form.start_date.value,
+        end_date: form.end_date.value
+    };
+    const res = await fetch('/medications', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    alert(result.message);
+    location.reload();
+});
+</script>
+{% endblock %}

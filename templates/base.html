@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MedTrack</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+        header { background: #2c3e50; color: white; padding: 15px; }
+        nav a { color: white; margin: 0 10px; text-decoration: none; }
+        main { padding: 20px; }
+        footer { text-align: center; padding: 10px; background: #ecf0f1; margin-top: 20px; }
+        form input, form button { padding: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+<header>
+    <h1>MedTrack Dashboard</h1>
+    <nav>
+        <a href="{{ url_for('index') }}">Home</a> |
+        <a href="{{ url_for('patients_page') }}">Patients</a> |
+        <a href="{{ url_for('doctors_page') }}">Doctors</a> |
+        <a href="{{ url_for('appointments_page') }}">Appointments</a> |
+        <a href="{{ url_for('medications_page') }}">Medications</a>
+    </nav>
+</header>
+
+<main>
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>&copy; 2026 MedTrack</p>
+</footer>
+</body>
+</html>

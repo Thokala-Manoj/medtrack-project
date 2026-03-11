@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Doctors</h2>
+
+<form id="addDoctorForm">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="specialization" placeholder="Specialization" required>
+    <button type="submit">Add Doctor</button>
+</form>
+
+<h3>Doctor List</h3>
+<ul>
+{% for doctor in doctors %}
+    <li>{{ doctor.name }} - Specialization: {{ doctor.specialization }}</li>
+{% endfor %}
+</ul>
+
+<script>
+const form = document.getElementById('addDoctorForm');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+        name: form.name.value,
+        specialization: form.specialization.value
+    };
+    const res = await fetch('/doctors', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    alert(result.message);
+    location.reload();
+});
+</script>
+{% endblock %}

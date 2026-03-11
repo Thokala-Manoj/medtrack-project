@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Appointments</h2>
+
+<form id="addAppointmentForm">
+    <input type="text" name="patient_id" placeholder="Patient ID" required>
+    <input type="text" name="doctor_id" placeholder="Doctor ID" required>
+    <input type="datetime-local" name="date" placeholder="Date & Time">
+    <button type="submit">Add Appointment</button>
+</form>
+
+<h3>Appointment List</h3>
+<ul>
+{% for appointment in appointments %}
+    <li>Patient: {{ appointment.patient_id }}, Doctor: {{ appointment.doctor_id }}, Date: {{ appointment.date }}, Status: {{ appointment.status }}</li>
+{% endfor %}
+</ul>
+
+<script>
+const form = document.getElementById('addAppointmentForm');
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = {
+        patient_id: form.patient_id.value,
+        doctor_id: form.doctor_id.value,
+        date: form.date.value
+    };
+    const res = await fetch('/appointments', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+    });
+    const result = await res.json();
+    alert(result.message);
+    location.reload();
+});
+</script>
+{% endblock %}
